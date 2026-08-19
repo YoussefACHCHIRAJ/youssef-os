@@ -11,31 +11,64 @@
 * {
   /* `otf-font-awesome` is required to be installed for icons */
   font-family: JetBrainsMono Nerd Font Propo;
-  font-size: 12px;
+  /* font-size: 12px; */
 }
 
 window#waybar {
-  background-color: transparent;
+  background-color: @dark-9;
   color: white;
+  /* margin: 25px 0 0 0; */
+}
+/* Current workspace has no windows */
+window#waybar.empty {
+    background-color: transparent;
+}
+
+#submap,
+#battery,
+#network,
+#cpu,
+#memory,
+#custom-notification,
+#clock,
+#pulseaudio,
+#mpris,
+#window {
+  font-size: 10px;
+}
+
+#bluetooth,
+#custom-docker{
+  font-size: 12px;
+}
+	
+
+#custom-docker {
+  color: @yellow;
 }
 
 #workspaces {
-  margin-right: 5px;
+  /* margin-left: 5px;
   margin-top: 2px;
-  border-right: 1px solid @dark-9;
+  margin-bottom: 2px; */
+  padding: 0;
+  margin-left: 5px;
+  /* border-right: 1px solid @dark-9; */
 }
 
 #workspaces button {
-  padding: 1px;
-  margin: 2px 0px 2px 7px;
+  padding: 0;
+  margin: 0;
   background: transparent;
-  border-radius: 2px;
+  /* border-radius: 2px; */
   color: white;
+  font-size: 8px;
 }
 
 #workspaces button.active {
-  background: @purple;
-  color: black;
+  /* background: @purple; */
+  color: @purple;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -45,22 +78,15 @@ window#waybar {
 #network,
 #cpu,
 #memory,
-#volume,
+#pulseaudio,
 #custom-notification,
-#clock {
-  border-radius: 15px;
-  padding: 0px 10px;
-  background: @dark-9;
-  margin: 2px 5px 2px 0px;
+#clock,
+#custom-docker {
+  /* border-radius: 15px; */
+  padding: 0px 5px;
+  /* background: @dark-9; */
+  /* margin: 2px 5px 2px 0px; */
   font-weight: bold;
-}
-
-#mpris {
-  border-radius: 8px;
-  padding: 0px 10px;
-  color: @purple;
-  margin: 2px 5px 2px 0px;
-
 }
 
 /* Style when muted */
@@ -78,36 +104,24 @@ window#waybar {
 }
 
 #clock {
-  margin-right: 10px;
+  color: @yellow;
 }
 
-#submap,
-#battery,
-#bluetooth,
-#network,
-#cpu,
-#memory,
-#volume,
-#custom-notification,
-#clock,
-#pulseaudio,
-#mpris,
-#hyprland-window {
-  font-size: 10px;
-}
+
 
 #network {
   color: @purple;
 }
 
-#volume {
-  color: @yellow;
+
+#custom-notification {
+  margin-right: 10px;
 }
 
 #submap,
 #workspaces button.urgent {
-  background: rgba(227, 81, 73, 1);
-  color: black;
+  color: rgba(227, 81, 73, 1);
+  /* color: black; */
 }
 
 
@@ -118,4 +132,5 @@ tooltip {
 
 tooltip label {
   color: white;
+  font-size: 10px;
 }

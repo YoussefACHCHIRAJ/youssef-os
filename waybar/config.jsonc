@@ -1,22 +1,28 @@
 {
   "layer": "top",
+  "height": 10,
   "modules-left": [
     "hyprland/workspaces",
-    "mpris",
+    "hyprland/window"
   ],
-  // "modules-center": [],
+
   "modules-right": [
-    "hyprland/submap",
-    "group/volume",
-    // "bluetooth",
-    "network",
+    "custom/docker",
+    "pulseaudio",
     "battery",
-    "custom/notification",
+    "network",
     "clock"
+    // "custom/notification"
   ],
+
   "hyprland/window": {
-    "max-length": 50
+    "format": "{title}",
+    "separate-outputs": true,
+    "icon": true,
+    "icon-size": 10,
+    "max-length": 24
   },
+
   "battery": {
     "interval": 60,
     "format": "{capacity}% {icon}",
@@ -47,85 +53,40 @@
         "󰂋",
         "󰂅"
       ]
-    },
+    }
   },
-  "bluetooth": {
-    "format": "",
-    "format-disabled": "", // an empty format will hide the module
-    "format-connected": " {num_connections}",
-    "tooltip-format": "{controller_alias}\t{controller_address}",
-    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
-    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-    "on-click": "exec ghostty --title=bluetui -e bluetui"
-  },
+ 
   "network": {
     "format": "",
     "format-wifi": "{essid} ",
     "format-ethernet": "",
     "format-disconnected": "󰤭", //An empty format will hide the module.
-    "tooltip-format": "{ifname} via {gwaddr} 󰊗",
-    "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
-    "tooltip-format-ethernet": "{ifname} ",
-    "tooltip-format-disconnected": "󰖪",
+    // "tooltip-format": "{ifname} via {gwaddr} 󰊗",
+    // "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
+    // "tooltip-format-ethernet": "{ifname} ",
+    // "tooltip-format-disconnected": "󰖪",
     "max-length": 50,
-    "on-click": "/home/youssef/.local/bin/hyprltm-net",
+    "on-click": "/home/youssef/.local/bin/hyprltm-net"
   },
   "clock": {
-    "format": "{:%I:%M %p}",
-    "tooltip-format": "<tt><small>{calendar}</small></tt>",
-    "calendar": {
-      "format": {
-        "today": "<span color='#75f1fa'><b>{}</b></span>"
-      }
-    },
-    "on-click": "exec chromium --app=https://calendar.google.com"
+    "format": "{:%d %b %I:%M %p}",
+    "on-click": "swaync-client -t -sw"
   },
+  
   "pulseaudio": {
     "format": "{volume}% {icon}",
     "format-muted": "",
     "format-icons": {
-      "default": [
-        "",
-        ""
-      ]
+      "headphone": "",
+      "headset": "󰋎",
+      "default": ["", "", ""]
     },
     // "scroll-step": 1,
     "ignored-sinks": [
       "Easy Effects Sink"
-    ],
-  },
-  "group/volume": {
-    "orientation": "horizontal",
-    "modules": [
-      "pulseaudio"
     ]
   },
-  "group/media": {
-    "orientation": "horizontal",
-    "modules": [
-      "custom/media-animation",
-      "custom/media-now-playing",
-      "custom/media-time"
-    ]
-  },
-  "custom/media-now-playing": {
-    "exec": "~/.config/waybar/custom_modules/media/media-now-playing.sh",
-    "escape": true,
-    "tooltip": false,
-    "on-click": "playerctl play-pause",
-    "on-click-middle": "playerctl previous",
-    "on-click-right": "playerctl next",
-  },
-  "custom/media-animation": {
-    "exec": "~/.config/waybar/custom_modules/media/media-animation.sh",
-    "tooltip": false,
-  },
-  "custom/media-time": {
-    "exec": "~/.config/waybar/custom_modules/media/media-time.sh",
-    "escape": true,
-    "interval": 1,
-    "tooltip": false,
-  },
+ 
   "custom/notification": {
     "format": "{icon}",
     "format-icons": {
@@ -145,27 +106,12 @@
     "on-click-right": "swaync-client -d -sw",
     "escape": true
   },
-  "hyprland/window": {
+
+  "custom/docker": {
+    "exec": "~/.config/waybar/scripts/docker-status.sh",
+    "interval": 5,
+    "return-type": "json",
     "format": "{}",
-    "max-length": 30,
-    "separate-outputs": true,
-    "rewrite": {
-      "(.*) - Mozilla Firefox": "🌎 $1",
-      "(.*) - zsh": "terminal: $1"
-    }
-  },
-  "mpris": {
-    "format": "{player}: {title}",
-    "format-paused": "{player}: {title}",
-    "status-icons": {
-      "playing": "▶️",
-      "paused": "⏸️",
-      "stopped": "⏹️"
-    },
-    "max-length": 50,
-    "tooltip": true,
-    "on-click": "playerctl play-pause",
-    "on-scroll-up": "playerctl next",
-    "on-scroll-down": "playerctl previous"
+    "escape": false
   }
 }
