@@ -5,11 +5,10 @@ This repository contains the configuration for my Arch Linux workstation.
 ## What's included
 
 - Hyprland configuration
-- Waybar
+- Quickshell: top bar, popovers, control center, notifications (see `quickshell/README.md`)
 - Hyprlock
 - Hypridle
 - Wlogout
-- SwayNC
 - Kitty
 - Zsh
 - VS Code settings

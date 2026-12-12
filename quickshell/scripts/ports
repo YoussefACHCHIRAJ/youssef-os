@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Listening dev ports as JSON: TCP LISTEN, port >= 1024, owned by the
+current user, or published by Docker (docker-proxy is root-owned, so
+`ss` can't show its process; we match those against `docker ps` instead).
+"""
+import json, os, re, subprocess, sys, time
+
+MIN_PORT = 1024
+
+def run(*cmd):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=5).stdout
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return ""
+
+def short_args(pid):
+    """Up to two meaningful arguments: flags dropped, paths shortened.
+    `node /x/node_modules/.bin/next dev` -> "next dev"."""
+    try:
+        with open(f"/proc/{pid}/cmdline", "rb") as f:
+            argv = [a.decode(errors="replace") for a in f.read().split(b"\0") if a]
+    except OSError:
+        return ""
+    words = [os.path.basename(a.rstrip("/")) for a in argv[1:] if a and not a.startswith("-")]
+    s = " ".join(words[:2])
+    return s if len(s) <= 32 else s[:31] + "…"
+
+_docker_cache = (None, {})
+
+def docker_ports(unknown):
+    """Docker-published ports, re-queried only when the set of sockets
+    without a visible owner changes (avoids a `docker ps` every scan)."""
+    global _docker_cache
+    key = frozenset(unknown)
+    if _docker_cache[0] == key:
+        return _docker_cache[1]
+    out = {}
+    for line in run("docker", "ps", "--format", "{{.Names}}\t{{.Ports}}").splitlines():
+        name, _, ports = line.partition("\t")
+        for m in re.finditer(r":(\d+)->(\d+)/tcp", ports):
+            out[int(m.group(1))] = name
+    _docker_cache = (key, out)
+    return out
+
+def collect():
+    seen, unowned = {}, []
+    for line in run("ss", "-tlnpH").splitlines():
+        cols = line.split()
+        if len(cols) < 4:
+            continue
+        local = cols[3]
+        port = int(local.rsplit(":", 1)[1])
+        if port < MIN_PORT or port in seen:
+            continue
+        m = re.search(r'users:\(\("([^"]+)",pid=(\d+)', line)
+        if m:
+            proc, pid = m.group(1), int(m.group(2))
+            seen[port] = {"port": port, "proc": proc, "pid": pid,
+                          "cmd": short_args(pid), "docker": False}
+        else:
+            unowned.append(port)
+    if unowned:
+        docker = docker_ports(unowned)
+        for port in unowned:
+            if port in docker and port not in seen:
+                seen[port] = {"port": port, "proc": "docker", "pid": None,
+                              "cmd": docker[port], "docker": True}
+    ports = sorted(seen.values(), key=lambda p: p["port"])
+    return json.dumps({"count": len(ports), "ports": ports})
+
+def main():
+    # `ports --watch N`: stay alive, rescan every N s, print only on change
+    # (saves a Python start-up every poll).
+    if len(sys.argv) > 2 and sys.argv[1] == "--watch":
+        interval, last = float(sys.argv[2]), None
+        while True:
+            out = collect()
+            if out != last:
+                print(out, flush=True)
+                last = out
+            time.sleep(interval)
+    print(collect())
+
+if __name__ == "__main__":
+    main()

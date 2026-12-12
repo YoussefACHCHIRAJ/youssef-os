@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Open the first app launcher that is installed.
+set -euo pipefail
+if   command -v rofi   >/dev/null; then exec rofi -show drun -show-icons
+elif command -v fuzzel >/dev/null; then exec fuzzel
+elif command -v walker >/dev/null; then exec walker
+elif command -v wofi   >/dev/null; then exec wofi --show drun
+fi

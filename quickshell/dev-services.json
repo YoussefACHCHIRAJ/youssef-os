@@ -1,0 +1,10 @@
+{
+  "_help": "Dev services shown in the control center. Types: docker (container), compose (project), systemd (unit, optional \"user\": true), port (a dev server you start yourself; shown with an open-in-browser button). Optional: \"port\", \"label\". The file is re-read every time the control center opens.",
+  "services": [
+    { "name": "mysql",       "type": "docker",  "container": "mysql" },
+    { "name": "redis",       "type": "systemd", "unit": "valkey.service", "port": 6379 },
+    { "name": "supabase",    "type": "compose", "project": "Juby-Club-Laayoune", "port": 54323 },
+    { "name": "docker-labs", "type": "compose", "project": "docker-labs" },
+    { "name": "next dev",    "type": "port",    "port": 3000, "label": "node" }
+  ]
+}

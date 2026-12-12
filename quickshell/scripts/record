@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Toggle a region screen recording (wf-recorder).
+# State: $XDG_RUNTIME_DIR/recording.json, watched by the bar's REC pill.
+set -euo pipefail
+state="${XDG_RUNTIME_DIR:-/tmp}/recording.json"
+write() { local t; t=$(mktemp "$state.XXXX"); printf '%s\n' "$1" >"$t"; mv -f "$t" "$state"; }
+
+if [[ -s $state ]] && grep -q '"recording":true' "$state"; then
+    pid=$(sed -E 's/.*"pid":([0-9]+).*/\1/' "$state")
+    kill -INT "$pid" 2>/dev/null || true      # wf-recorder finalises the file on SIGINT
+    exit 0
+fi
+[[ ${1:-toggle} == stop ]] && exit 0
+
+sleep 0.25
+dir="$(xdg-user-dir VIDEOS 2>/dev/null || echo "$HOME/Videos")/Recordings"
+mkdir -p "$dir"
+region=$(slurp) || exit 0
+file="$dir/rec-$(date +%Y%m%d-%H%M%S).mp4"
+wf-recorder -g "$region" -f "$file" >/dev/null 2>&1 &
+pid=$!
+write "{\"recording\":true,\"pid\":$pid,\"started\":$(date +%s),\"file\":\"$file\"}"
+wait "$pid" || true
+write '{"recording":false}'
+notify-send -a Recorder -i video-x-generic "Recording saved" "$(basename "$file")"

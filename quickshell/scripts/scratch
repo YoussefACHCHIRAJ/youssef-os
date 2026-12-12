@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Toggle the scratchpad terminal (Hyprland special workspace "scratch";
+# hyprland.lua spawns the terminal when the workspace is first created).
+set -euo pipefail
+hyprctl dispatch 'hl.dsp.workspace.toggle_special("scratch")' >/dev/null

@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Pomodoro focus timer. State lives in $XDG_RUNTIME_DIR/focus-timer.json;
+# the bar watches that file and counts down locally (no polling processes).
+#   focus-timer toggle   start / pause / resume
+#   focus-timer reset    back to idle
+#   focus-timer finish   called by the bar at 00:00 (notifies + resets)
+#   focus-timer status   print the state JSON
+set -euo pipefail
+
+DURATION=${FOCUS_DURATION:-1500}   # 25 min
+STATE="${XDG_RUNTIME_DIR:-/tmp}/focus-timer.json"
+
+write() {  # state ends remaining
+    local tmp
+    tmp=$(mktemp "${STATE}.XXXX")
+    printf '{"state":"%s","ends":%s,"remaining":%s,"duration":%s}\n' "$1" "$2" "$3" "$DURATION" >"$tmp"
+    mv -f "$tmp" "$STATE"
+}
+
+read_state() {
+    if [[ -s $STATE ]]; then
+        state=$(sed -E 's/.*"state":"([a-z]+)".*/\1/' "$STATE")
+        ends=$(sed -E 's/.*"ends":([0-9]+).*/\1/' "$STATE")
+        remaining=$(sed -E 's/.*"remaining":([0-9]+).*/\1/' "$STATE")
+    else
+        state=idle ends=0 remaining=$DURATION
+    fi
+}
+
+now=$(date +%s)
+read_state
+
+case "${1:-status}" in
+toggle)
+    case $state in
+    running) left=$((ends - now)); ((left < 0)) && left=0; write paused 0 "$left" ;;
+    paused)  write running $((now + remaining)) "$remaining" ;;
+    *)       write running $((now + DURATION)) "$DURATION" ;;
+    esac ;;
+reset)  write idle 0 "$DURATION" ;;
+finish)
+    if [[ $state == running ]] && ((ends <= now)); then
+        write idle 0 "$DURATION"
+        notify-send -a "Focus" "Focus session done" "25 minutes up. Take a break." || true
+    fi ;;
+status) [[ -s $STATE ]] || write idle 0 "$DURATION"; cat "$STATE" ;;
+*) echo "usage: focus-timer toggle|reset|finish|status" >&2; exit 2 ;;
+esac

@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""System stats as JSON lines for the control center.
+
+  sysstats --watch 2    one line every 2 s (the panel runs this only
+                        while it is open, so nothing polls when closed)
+  sysstats              one line and exit
+
+{"cpu": %, "memUsed": GiB, "memTotal": GiB, "diskUsed": GiB, "diskTotal": GiB,
+ "temp": °C | null, "tempMax": °C}
+"""
+import glob, json, os, sys, time
+
+def cpu_times():
+    with open("/proc/stat") as f:
+        v = list(map(int, f.readline().split()[1:]))
+    idle = v[3] + v[4]          # idle + iowait
+    return sum(v), idle
+
+def mem():
+    info = {}
+    with open("/proc/meminfo") as f:
+        for line in f:
+            k, val = line.split(":")
+            info[k] = int(val.split()[0]) * 1024
+    total, avail = info["MemTotal"], info["MemAvailable"]
+    return (total - avail) / 2**30, total / 2**30
+
+def disk(path="/"):
+    s = os.statvfs(path)
+    total = s.f_blocks * s.f_frsize
+    used = (s.f_blocks - s.f_bfree) * s.f_frsize
+    return used / 2**30, total / 2**30
+
+def find_temp_sensor():
+    """CPU package temperature: coretemp / k10temp / zenpower hwmon first,
+    then the x86_pkg_temp thermal zone, then any thermal zone."""
+    for h in glob.glob("/sys/class/hwmon/hwmon*"):
+        try:
+            name = open(f"{h}/name").read().strip()
+        except OSError:
+            continue
+        if name in ("coretemp", "k10temp", "zenpower", "cpu_thermal"):
+            p = f"{h}/temp1_input"
+            if os.path.exists(p):
+                return p
+    zones = glob.glob("/sys/class/thermal/thermal_zone*")
+    for z in zones:
+        try:
+            if open(f"{z}/type").read().strip() == "x86_pkg_temp":
+                return f"{z}/temp"
+        except OSError:
+            pass
+    return f"{zones[0]}/temp" if zones else None
+
+def main():
+    watch = len(sys.argv) > 2 and sys.argv[1] == "--watch"
+    interval = float(sys.argv[2]) if watch else 0.25
+    sensor = find_temp_sensor()
+    prev = cpu_times()
+    time.sleep(0.25)                 # first sample comes quickly
+    while True:
+        cur = cpu_times()
+        dt, di = cur[0] - prev[0], cur[1] - prev[1]
+        prev = cur
+        mu, mt = mem()
+        du, dtot = disk()
+        temp = None
+        if sensor:
+            try:
+                temp = int(open(sensor).read()) / 1000
+            except (OSError, ValueError):
+                pass
+        print(json.dumps({
+            "cpu": round(100 * (dt - di) / dt, 1) if dt else 0,
+            "memUsed": round(mu, 1), "memTotal": round(mt),
+            "diskUsed": round(du), "diskTotal": round(dtot),
+            "temp": round(temp) if temp is not None else None, "tempMax": 100,
+        }), flush=True)
+        if not watch:
+            return
+        time.sleep(interval)
+
+if __name__ == "__main__":
+    main()

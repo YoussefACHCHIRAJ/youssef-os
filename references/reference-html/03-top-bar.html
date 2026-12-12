@@ -1,0 +1,47 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>03-top-bar</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"><style>body{margin:0;background:#0B0C0F}</style></head><body>
+
+<div style="width: 1440px; height: 36px; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; background: #111318; border-bottom: 1px solid #1F2229; font-family: Inter, sans-serif; font-size: 12.5px; color: #E7E9EE; position: relative">
+
+  <div style="display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0">
+    <button aria-label="App launcher" style="width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: #7FB2FF; display: flex; align-items: center; justify-content: center; padding: 0">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 3 21c3-2 5.5-3 9-3s6 1 9 3z"></path></svg>
+    </button>
+    <div style="display: flex; align-items: center; gap: 4px; padding: 3px; background: #181B21; border: 1px solid #22252C; border-radius: 9px">
+      <span style="min-width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9AA1AC">1</span>
+      <span style="height: 22px; padding: 0 8px; border-radius: 6px; display: flex; align-items: center; gap: 6px; background: #7FB2FF; color: #0B1220; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600">2 <span style="font-family: Inter, sans-serif; font-weight: 500">brave</span></span>
+      <span style="min-width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9AA1AC; position: relative">3<span style="position: absolute; bottom: 2px; width: 4px; height: 4px; border-radius: 2px; background: #9AA1AC"></span></span>
+      <span style="min-width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9AA1AC">4</span>
+      <span style="min-width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9AA1AC; position: relative">5<span style="position: absolute; bottom: 2px; width: 4px; height: 4px; border-radius: 2px; background: #F2B45A"></span></span>
+    </div>
+    <span style="display: flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 11px; background: rgba(242,180,90,0.12); color: #F2B45A; font-family: 'JetBrains Mono', monospace; font-size: 11.5px">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M9 2h6"></path></svg>focus 18:42</span>
+  </div>
+
+  <div style="position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; font-weight: 500">
+    <span style="color: #9AA1AC">Sat 12 Dec</span>
+    <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600">20:08</span>
+
+  </div>
+
+  <div style="display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex: 1">
+    <div style="display: flex; align-items: center; gap: 12px; height: 26px; padding: 0 10px; background: #181B21; border: 1px solid #22252C; border-radius: 9px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px">
+      <span style="display: flex; align-items: center; gap: 5px" title="Docker containers">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7FB2FF" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"></path><path d="m2 13 10 5 10-5"></path></svg>3</span>
+      <span style="display: flex; align-items: center; gap: 5px" title="Listening ports">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5BD59A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg>:3000 <span style="color: #9AA1AC">+2</span></span>
+      
+    </div>
+    
+    <div style="display: flex; align-items: center; gap: 10px; height: 26px; padding: 0 10px; color: #E7E9EE">
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; padding: 2px 5px; border: 1px solid #2C3038; border-radius: 5px">FR</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" role="img" aria-label="Wi-Fi connected"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"></path><circle cx="12" cy="19.5" r="0.6"></circle></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9AA1AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Bluetooth on"><path d="M7 7l10 10-5 5V2l5 5L7 17"></path></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF7A7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Volume muted"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="m16 9 5 6m0-6-5 6"></path></svg>
+      <span style="display: flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px">
+        <svg width="20" height="12" viewBox="0 0 26 14" aria-hidden="true"><rect x="1" y="1" width="21" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"></rect><rect x="3.5" y="3.5" width="11" height="7" rx="1.5" fill="#E7E9EE"></rect><path d="M24 5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>67%</span>
+    </div>
+    <button aria-label="Open control center, 1 notification" style="height: 28px; padding: 0 8px; border: 0; border-radius: 8px; background: #7FB2FF; color: #0B1220; display: flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>1</button>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Clipboard history picker: cliphist + whichever launcher is installed.
+set -euo pipefail
+if   command -v rofi   >/dev/null; then pick=(rofi -dmenu -i -p clipboard -display-columns 2 -display-column-separator $'\t')
+elif command -v fuzzel >/dev/null; then pick=(fuzzel --dmenu)
+elif command -v wofi   >/dev/null; then pick=(wofi --dmenu)
+else exit 1; fi
+sel=$(cliphist list | "${pick[@]}") || exit 0
+printf '%s' "$sel" | cliphist decode | wl-copy
